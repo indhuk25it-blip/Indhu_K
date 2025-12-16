@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Triple Integral Calculator</title>
+<style>
+body{
+  font-family: Arial;
+  background: #f4f6f8;
+  padding: 20px;
+}
+.container{
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+}
+input{
+  width: 80px;
+  margin: 5px;
+  text-align: center;
+}
+button{
+  padding: 8px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2 style="text-align:center">Triple Integral Calculator (Trig Functions Supported)</h2>
+
+<p><b>Function f(x,y,z):</b>
+<input id="func" value="sin(x)*cos(y)*z" style="width:250px">
+</p>
+
+<p>
+<b>x limits:</b>
+<input id="xa" value="0"> to <input id="xb" value="3.1416">
+</p>
+
+<p>
+<b>y limits:</b>
+<input id="ya" value="0"> to <input id="yb" value="1.5708">
+</p>
+
+<p>
+<b>z limits:</b>
+<input id="za" value="0"> to <input id="zb" value="1">
+</p>
+
+<button onclick="compute()">Calculate</button>
+
+<div id="result" style="margin-top:20px;font-size:18px;"></div>
+
+</div>
+
+<script>
+const xa_input = document.getElementById("xa");
+const xb_input = document.getElementById("xb");
+const ya_input = document.getElementById("ya");
+const yb_input = document.getElementById("yb");
+const za_input = document.getElementById("za");
+const zb_input = document.getElementById("zb");
+
+function f(x,y,z){
+  let expr = document.getElementById("func").value;
+
+  // Replace common math functions with Math.* equivalents
+  expr = expr.replace(/sin/g, "Math.sin")
+             .replace(/cos/g, "Math.cos")
+             .replace(/tan/g, "Math.tan")
+             .replace(/pi/g, "Math.PI")
+             .replace(/e/g, "Math.E");
+
+  return eval(expr);
+}
+
+function compute(){
+  const xa = +xa_input.value, xb = +xb_input.value;
+  const ya = +ya_input.value, yb = +yb_input.value;
+  const za = +za_input.value, zb = +zb_input.value;
+
+  const n = 50; // increase for better accuracy
+  const dx = (xb - xa) / n;
+  const dy = (yb - ya) / n;
+  const dz = (zb - za) / n;
+
+  let sum = 0;
+
+  for(let i = 0; i < n; i++){
+    for(let j = 0; j < n; j++){
+      for(let k = 0; k < n; k++){
+        const x = xa + i*dx + dx/2; // midpoint rule
+        const y = ya + j*dy + dy/2;
+        const z = za + k*dz + dz/2;
+        sum += f(x,y,z);
+      }
+    }
+  }
+
+  const result = sum * dx * dy * dz;
+  document.getElementById("result").innerHTML = "<b>Result:</b> " + result.toFixed(6);
+}
+</script>
+
+</body>
+</html>
+        <li><a href="cal1.html">EIGEN VALUE AND EIGEN VECTOR CALCULATOR</a></li>
+        <li><a href="cal2.html">EXTREMA FUNCTION CALCULATOR</a></li>
+        <li><a href="cal3.html">JACOBIANS CALCULATOR</a></li>
+        <li><a href="index.html"></a></li>
+        <li><a href="cal5.html">GAUSS DIVERGENCE CALCULATOR</a></li>
+    

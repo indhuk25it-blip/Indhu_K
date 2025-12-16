@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gauss Divergence Calculator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    input {
+      width: 100px;
+      margin: 5px;
+      text-align: center;
+    }
+    button {
+      padding: 8px 16px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2 style="text-align:center">Gauss Divergence Calculator</h2>
+
+  <p>Vector Field F(x,y,z) = 
+    <input id="fx" value="x">i + 
+    <input id="fy" value="y">j + 
+    <input id="fz" value="z">k
+  </p>
+
+  <p>Box Dimensions:</p>
+  <p>X: <input id="xa" value="0"> to <input id="xb" value="1"></p>
+  <p>Y: <input id="ya" value="0"> to <input id="yb" value="1"></p>
+  <p>Z: <input id="za" value="0"> to <input id="zb" value="1"></p>
+
+  <button onclick="computeFlux()">Calculate Flux</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function derivative(expr, variable) {
+  // Numerical derivative using small h
+  const h = 1e-6;
+  const f = new Function('x','y','z','return ' + expr);
+  let args = {x:0, y:0, z:0};
+  let val1 = 0, val2 = 0;
+  args[variable] = h;
+  val1 = f(args.x, args.y, args.z);
+  args[variable] = -h;
+  val2 = f(args.x, args.y, args.z);
+  return (val1 - val2) / (2*h);
+}
+
+function computeFlux() {
+  const fx = document.getElementById('fx').value;
+  const fy = document.getElementById('fy').value;
+  const fz = document.getElementById('fz').value;
+
+  const xa = parseFloat(document.getElementById('xa').value);
+  const xb = parseFloat(document.getElementById('xb').value);
+  const ya = parseFloat(document.getElementById('ya').value);
+  const yb = parseFloat(document.getElementById('yb').value);
+  const za = parseFloat(document.getElementById('za').value);
+  const zb = parseFloat(document.getElementById('zb').value);
+
+  // Compute approximate divergence at midpoint
+  const xm = (xa+xb)/2;
+  const ym = (ya+yb)/2;
+  const zm = (za+zb)/2;
+
+  const dFxdx = derivative(fx, 'x');
+  const dFydy = derivative(fy, 'y');
+  const dFzdz = derivative(fz, 'z');
+
+  const divF = dFxdx + dFydy + dFzdz;
+
+  const volume = (xb-xa)*(yb-ya)*(zb-za);
+  const flux = divF * volume;
+
+  document.getElementById('result').innerHTML = `<b>Approximate Flux through the box:</b> ${flux.toFixed(6)}`;
+}
+</script>
+
+</body>
+</html>
+        <li><a href="cal1.html">EIGEN VALUE AND EIGEN VECTOR CALCULATOR</a></li>
+        <li><a href="cal2.html">EXTREMA FUNCTION CALCULATOR</a></li>
+        <li><a href="cal3.html">JACOBIANS CALCULATOR</a></li>
+        <li><a href="cal4.html">TRIPLE INTEGRAL CALCULATOR</a></li>
+        <li><a href="index.html"></a></li>

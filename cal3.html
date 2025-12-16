@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jacobian Calculator (Book Method)</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:20px}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px}
+input{width:90px;text-align:center;margin:4px}
+button{padding:8px 16px;background:#2563eb;color:white;border:none;border-radius:6px;cursor:pointer}
+select{padding:6px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h2 style="text-align:center">Jacobian Calculator (Book Method)</h2>
+<p style="text-align:center">Compute Jacobian ∂(u, v) / ∂(x, y)</p>
+
+<div style="text-align:center">
+<b>u(x,y) =</b> <input id="u" value="x*x + y*y"><br>
+<b>v(x,y) =</b> <input id="v" value="x*y">
+</div>
+
+<div style="text-align:center;margin-top:10px">
+<button onclick="solve()">Calculate Jacobian</button>
+</div>
+
+<div id="output"></div>
+</div>
+
+<script>
+// Simple symbolic differentiation
+function diff(expr, variable){
+  expr = expr.replace(/\s+/g, '');
+
+  if(expr === variable) return '1';
+  if(!expr.includes(variable)) return '0';
+
+  if(expr.includes('+')){
+    return expr.split('+').map(e=>diff(e,variable)).join(' + ');
+  }
+  if(expr.includes('-')){
+    const parts = expr.split('-');
+    return diff(parts[0],variable) + ' - ' + diff(parts[1],variable);
+  }
+  if(expr.includes('*')){
+    const [a,b] = expr.split('*');
+    if(a === variable) return b;
+    if(b === variable) return a;
+  }
+  if(expr.includes(variable+'*'+variable)) return '2'+variable;
+
+  return '0';
+}
+
+function solve(){
+  const u=document.getElementById('u').value;
+  const v=document.getElementById('v').value;
+
+  const ux = diff(u,'x');
+  const uy = diff(u,'y');
+  const vx = diff(v,'x');
+  const vy = diff(v,'y');
+
+  let html = '<h3>Step 1: Partial Derivatives</h3>';
+  html += `∂u/∂x = ${ux}<br>`;
+  html += `∂u/∂y = ${uy}<br>`;
+  html += `∂v/∂x = ${vx}<br>`;
+  html += `∂v/∂y = ${vy}<br>`;
+
+  html += '<h3>Step 2: Jacobian Determinant</h3>';
+  html += `J = | ${ux}  ${uy} ; ${vx}  ${vy} |<br>`;
+  html += `J = (${ux})(${vy}) − (${uy})(${vx})`;
+
+  document.getElementById('output').innerHTML = html;
+}
+</script>
+</body>
+</html>
+        <li><a href="cal1.html">EIGEN VALUE AND EIGEN VECTOR CALCULATOR</a></li>
+        <li><a href="cal2.html">EXTREMA FUNCTION CALCULATOR</a></li>
+        <li><a href="index.html"></a></li>
+        <li><a href="cal4.html">TRIPLE INTEGRAL CALCULATOR</a></li>
+        <li><a href="cal5.html">GAUSS DIVERGENCE CALCULATOR</a></li>
+    

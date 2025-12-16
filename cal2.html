@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maximum & Minimum Calculator (Book Method)</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:20px}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px}
+input{width:80px;text-align:center;margin:4px}
+button{padding:8px 16px;background:#2563eb;color:white;border:none;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h2 style="text-align:center">Maximum & Minimum (Book Method)</h2>
+<p style="text-align:center">For function <b>f(x, y) = ax² + by² + cxy + dx + ey + f</b></p>
+
+<div style="text-align:center">
+a = <input id="a" value="1">
+b = <input id="b" value="1">
+c = <input id="c" value="0"><br><br>
+d = <input id="d" value="0">
+e = <input id="e" value="0">
+f = <input id="f" value="0">
+</div>
+
+<div style="text-align:center;margin-top:10px">
+<button onclick="solve()">Solve</button>
+</div>
+
+<div id="output"></div>
+</div>
+
+<script>
+function solve(){
+const a=+document.getElementById('a').value;
+const b=+document.getElementById('b').value;
+const c=+document.getElementById('c').value;
+const d=+document.getElementById('d').value;
+const e=+document.getElementById('e').value;
+const f=+document.getElementById('f').value;
+
+// First derivatives
+// fx = 2ax + cy + d = 0
+// fy = 2by + cx + e = 0
+
+const D = 4*a*b - c*c;
+
+let html="<h3>Step 1: First Partial Derivatives</h3>";
+html += "∂f/∂x = 2ax + cy + d = 0<br>";
+html += "∂f/∂y = 2by + cx + e = 0<br>";
+
+if(D === 0){
+ html += "<h3>No Extremum (Test Fails)</h3>";
+ output.innerHTML = html;
+ return;
+}
+
+const x = (c*e - 2*b*d)/D;
+const y = (c*d - 2*a*e)/D;
+
+html += `<h3>Step 2: Critical Point</h3>(x, y) = (${x.toFixed(3)}, ${y.toFixed(3)})`;
+
+// Second derivatives
+const fxx = 2*a;
+const fyy = 2*b;
+const fxy = c;
+
+html += "<h3>Step 3: Second Derivative Test</h3>";
+html += `D = fxx·fyy − (fxy)² = ${D}<br>`;
+
+if(D > 0 && fxx > 0){
+ html += "<b>Minimum value</b>";
+}
+else if(D > 0 && fxx < 0){
+ html += "<b>Maximum value</b>";
+}
+else{
+ html += "<b>Saddle Point</b>";
+}
+
+// Value at critical point
+const val = a*x*x + b*y*y + c*x*y + d*x + e*y + f;
+html += `<h3>Step 4: Value at Critical Point</h3>f(x,y) = ${val.toFixed(3)}`;
+
+output.innerHTML = html;
+}
+</script>
+</body>
+</html>
+        <li><a href="cal1.html">EIGEN VALUE AND EIGEN VECTOR CALCULATOR</a></li>
+        <li><a href="index.html"></a></li>
+        <li><a href="cal3.html">JACOBIANS CALCULATOR</a></li>
+        <li><a href="cal4.html">TRIPLE INTEGRAL CALCULATOR</a></li>
+        <li><a href="cal5.html">GAUSS DIVERGENCE CALCULATOR</a></li>
+    
